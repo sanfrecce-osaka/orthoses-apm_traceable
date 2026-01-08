@@ -7,5 +7,5 @@ gemspec
 
 gem 'irb'
 gem 'rake'
-
+gem 'rbs'
 gem 'rspec'
