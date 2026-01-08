@@ -1,11 +1,29 @@
 # frozen_string_literal: true
 
+require_relative '../spec_helper'
+
 RSpec.describe Orthoses::ApmTraceable do
-  it 'has a version number' do
-    expect(Orthoses::ApmTraceable::VERSION).not_to be nil
+  LOADER = lambda {
+    class User
+      include ApmTraceable::Tracer
+
+      trace_methods :invite
+    end
+  }
+
+  subject do
+    Orthoses::ApmTraceable.new(
+      Orthoses::Store.new(LOADER)
+    ).call
   end
 
-  it 'does something useful' do
-    expect(false).to eq(true)
+  it 'extends User with ApmTraceable::Tracer::ClassMethods' do
+    store = subject
+
+    expect(store['User'].to_rbs).to eq <<~RBS
+        class User
+          extend ApmTraceable::Tracer::ClassMethods
+        end
+      RBS
   end
 end

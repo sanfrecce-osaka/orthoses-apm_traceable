@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'apm_traceable'
 require 'orthoses/apm_traceable'
 
 RSpec.configure do |config|
