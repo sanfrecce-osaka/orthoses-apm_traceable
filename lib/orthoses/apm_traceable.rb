@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "apm_traceable/version"
+require_relative 'apm_traceable/version'
 
 module Orthoses
   module ApmTraceable
